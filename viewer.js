@@ -36,7 +36,7 @@ function makeLabel(text) {
     const tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
-    const scale = 0.012;  // metres per pixel: a 44 px label is about half a metre tall
+    const scale = 0.0055;  // metres per pixel: a 44 px label is about half a metre tall
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(c.width * scale, c.height * scale), mat);
     mesh.rotation.x = -Math.PI / 2;
     mesh.renderOrder = 2;
@@ -156,8 +156,8 @@ async function init() {
     const size = box.getSize(new THREE.Vector3());
     
     API.setView = (kind) => {
-        const d = Math.max(size.x, size.z) * 0.85;
-        const dt = Math.max(size.x, size.z) * 1.45;
+        const d = Math.max(size.x, size.z) * 1.25;
+        const dt = Math.max(size.x, size.z) * 1.9;
         if (kind === 'top') camera.position.set(center.x, dt, center.z + 0.001);
         else if (kind === 'front') camera.position.set(center.x, center.y, center.z + d);
         else camera.position.set(center.x + d, d, center.z + d);
