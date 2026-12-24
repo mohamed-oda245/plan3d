@@ -30,6 +30,9 @@
   button:hover{background:var(--ink);color:var(--paper)}
   button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
   .hint{font-size:12px;color:var(--ink-3);font-family:var(--mono)}
+  .rshot{margin:14px 0 0}
+  .rshot img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+  .rshot figcaption{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.6}
   .readout{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .readout div{border-right:1px solid var(--line);padding-right:10px}
   .readout div:last-child{border-right:0}
@@ -127,7 +130,7 @@
   <div class="st-mid"><div class="st-plan" id="st-plan"></div></div>
   <div class="st-bot">
     <h2 class="st-title">من المخطط إلى الغرفة</h2>
-    <p class="st-sub">مخطط مرسوم بالسكربت، وجدران مرفوعة منه، وصورة داخل كل غرفة مولّدة من مسقط تلك الغرفة نفسه.</p>
+    <p class="st-sub">مخطط مرسوم بالسكربت، وجدران مرفوعة منه، وصور داخل الغرف مولّدة من مسقط كل غرفة نفسه.</p>
     <div class="st-ctl">
       <button class="st-btn" id="st-enter">ابدأ الجولة</button>
       <button class="st-btn ghost" id="st-plan-btn">المخطط والغرفة</button>
@@ -155,6 +158,7 @@
     <section class="panel">
       <h2>المجسم — Model</h2>
       <div class="frame"><canvas id="view"></canvas></div>
+      <figure class="rshot" id="rshot" hidden><img id="r-img" alt=""><figcaption id="r-cap"></figcaption></figure>
       <div class="readout">
         <div><div class="k">الغرفة</div><div class="v" id="r-name">—</div></div>
         <div><div class="k">المساحة</div><div class="v" id="r-area">— <small>م²</small></div></div>
@@ -164,7 +168,7 @@
     </section>
   </div>
 
-  <p class="note">الصور داخل الغرف مولّدة من مسقط كل غرفة نفسه: المقاسات والفتحات والمواد من المخطط، والصورة تخيّل للمساحة وليست تصويرًا للشقة.</p>
+  <p class="note">صور الغرف على الصفحة مولّدة من مسقط كل غرفة نفسه، والمقاسات والفتحات والمواد من المخطط، والصورة تخيّل للمساحة وليست تصويرًا للشقة. الغرف اللي ليها صورة: المعيشة، السفرة، المطبخ، غرفة النوم الرئيسية، غرفتي النوم، الحمامات.</p>
     <footer>
     <span>الأبعاد من المخطط: 13.20 × 12.50 م · سماكة الجدران 0.20 / 0.12 م</span>
     <span>DRAWN, NOT SCANNED — the5vs</span>
@@ -634,6 +638,11 @@ function setActive(i){
     m.material.emissiveIntensity=k===i?.35:0;
   });
   const r=rooms[i];
+  const SHOTS={bath:1,bed2:1,bed3:1,dining:1,kitchen:1,living:1,master:1,wc:1};
+  const shot=byId("rshot"), simg=byId("r-img"), scap=byId("r-cap");
+  if(r&&SHOTS[r.type]){ simg.src="img/r-"+r.type+".jpg"; simg.alt="صورة مولّدة لمسقط "+r.name;
+    scap.textContent="صورة مولّدة من مسقط "+r.name+" نفسه، مش تصوير للشقة."; shot.hidden=false; }
+  else { shot.hidden=true; simg.removeAttribute("src"); }
   byId("r-name").textContent=r?r.name:"—";
   byId("r-area").innerHTML=r?`${r.area_m2} <small>م²</small>`:"—";
   byId("r-walls").textContent=r?wallsIn(r).length:"—";
